@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Your Emotional Health Ecosystem</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>AURA<span class="beta">beta</span></h1>
+                <p class="tagline">Adaptive Universal Regulator for Affect</p>
+            </div>
+            
+            <div class="user-status">
+                <div class="status-indicator online"></div>
+                <span class="user-id" id="userId">Loading...</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-view="chat">
+                    <span class="icon">💬</span> Chat
+                </button>
+                <button class="nav-btn" data-view="insights">
+                    <span class="icon">📊</span> Insights
+                </button>
+                <button class="nav-btn" data-view="exercises">
+                    <span class="icon">🧘</span> Exercises
+                </button>
+                <button class="nav-btn" data-view="profile">
+                    <span class="icon">⚙️</span> Profile
+                </button>
+            </nav>
+            
+            <div class="quick-stats">
+                <h3>Today's Snapshot</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Mood</span>
+                    <span class="stat-value" id="moodToday">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Stress</span>
+                    <span class="stat-value" id="stressToday">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Exercises</span>
+                    <span class="stat-value" id="exercisesToday">0</span>
+                </div>
+            </div>
+            
+            <div class="crisis-resources">
+                <button class="crisis-btn" id="crisisBtn">
+                    <span class="icon">🆘</span> Need Help Now
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Chat View -->
+            <div class="view active" id="chatView">
+                <div class="chat-header">
+                    <h2>Chat with AURA</h2>
+                    <div class="persona-selector">
+                        <label for="persona">Therapist Style:</label>
+                        <select id="persona" class="persona-select">
+                            <option value="balanced" selected>Balanced (Default)</option>
+                            <option value="calm">Calm & Gentle</option>
+                            <option value="direct">Direct & Clear</option>
+                            <option value="compassionate">Warm & Compassionate</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="messages" id="messages">
+                        <div class="message aura">
+                            <div class="avatar">🌿</div>
+                            <div class="bubble">
+                                Hello, I'm AURA. I'm here to support your emotional well-being. How are you feeling today?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    
+                    <div class="input-area">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type your message here..." 
+                            rows="1"
+                        ></textarea>
+                        <button id="sendBtn" class="send-btn">
+                            <span class="icon">📤</span>
+                        </button>
+                    </div>
+                    
+                    <div class="suggestions" id="suggestions">
+                        <button class="suggestion-chip">I'm feeling anxious</button>
+                        <button class="suggestion-chip">Stressed about work</button>
+                        <button class="suggestion-chip">Need to calm down</button>
+                        <button class="suggestion-chip">Feeling better today</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Insights View (Hidden by default) -->
+            <div class="view" id="insightsView">
+                <h2>Your Emotional Insights</h2>
+                
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h3>Current Emotional State</h3>
+                        <div class="emotion-gauge" id="emotionGauge">
+                            <div class="gauge-fill"></div>
+                        </div>
+                        <p id="primaryEmotion">Analyzing...</p>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <h3>Stress Level</h3>
+                        <div class="stress-meter" id="stressMeter">
+                            <div class="meter-fill"></div>
+                        </div>
+                        <p id="stressLevel">--</p>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <h3>Top Triggers</h3>
+                        <ul id="triggerList">
+                            <li>Loading data...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-card">
+                        <h3>Recommended Exercises</h3>
+                        <ul id="recommendedExercises">
+                            <li>Mindfulness Scan</li>
+                            <li>90-Second Reset</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="patterns-card">
+                    <h3>Detected Patterns</h3>
+                    <div id="patterns"></div>
+                </div>
+            </div>
+            
+            <!-- Exercises View -->
+            <div class="view" id="exercisesView">
+                <h2>Therapeutic Exercises</h2>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card" data-exercise="cognitive_reappraisal">
+                        <div class="exercise-icon">🔄</div>
+                        <h3>Cognitive Reappraisal</h3>
+                        <p>Reframe negative thoughts and find new perspectives</p>
+                        <div class="exercise-meta">
+                            <span>CBT</span>
+                            <span>5 min</span>
+                        </div>
+                        <button class="start-exercise">Start</button>
+                    </div>
+                    
+                    <div class="exercise-card" data-exercise="ninety_second_rule">
+                        <div class="exercise-icon">🌊</div>
+                        <h3>90-Second Reset</h3>
+                        <p>Let intense emotions pass naturally</p>
+                        <div class="exercise-meta">
+                            <span>Neuroscience</span>
+                            <span>90 sec</span>
+                        </div>
+                        <button class="start-exercise">Start</button>
+                    </div>
+                    
+                    <div class="exercise-card" data-exercise="mindfulness_scan">
+                        <div class="exercise-icon">🧘</div>
+                        <h3>Body Scan</h3>
+                        <p>Reconnect with physical sensations</p>
+                        <div class="exercise-meta">
+                            <span>Mindfulness</span>
+                            <span>5 min</span>
+                        </div>
+                        <button class="start-exercise">Start</button>
+                    </div>
+                    
+                    <div class="exercise-card" data-exercise="distress_tolerance">
+                        <div class="exercise-icon">💪</div>
+                        <h3>Distress Tolerance</h3>
+                        <p>DBT skills for crisis moments</p>
+                        <div class="exercise-meta">
+                            <span>DBT</span>
+                            <span>3 min</span>
+                        </div>
+                        <button class="start-exercise">Start</button>
+                    </div>
+                </div>
+                
+                <!-- Active Exercise Modal (Hidden by default) -->
+                <div class="modal" id="exerciseModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="exerciseTitle">Mindfulness Scan</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        
+                        <div class="ar-visual" id="arVisual">
+                            <!-- AR visualization placeholder -->
+                            <div class="visual-placeholder">
+                                <div class="pulse-circle"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="exercise-step" id="exerciseStep">
+                            <h4>Step 1/4</h4>
+                            <p class="instruction">Get comfortable</p>
+                            <p class="prompt">Sit comfortably with your back straight. Close your eyes.</p>
+                        </div>
+                        
+                        <div class="timer" id="timer">00:30</div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+                        </div>
+                        
+                        <button class="next-step-btn" id="nextStepBtn">Next</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile View -->
+            <div class="view" id="profileView">
+                <h2>Your Profile</h2>
+                
+                <div class="profile-settings">
+                    <div class="setting-group">
+                        <h3>AI Persona</h3>
+                        <select id="profilePersona" class="persona-select">
+                            <option value="balanced">Balanced (Default)</option>
+                            <option value="calm">Calm & Gentle</option>
+                            <option value="direct">Direct & Clear</option>
+                            <option value="compassionate">Warm & Compassionate</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Notifications</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="dailyCheckins" checked>
+                            <span class="toggle-slider"></span>
+                            Daily check-ins
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="stressAlerts" checked>
+                            <span class="toggle-slider"></span>
+                            Stress alerts
+                        </label>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Data Sharing</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="shareTherapist">
+                            <span class="toggle-slider"></span>
+                            Share insights with my therapist
+                        </label>
+                    </div>
+                    
+                    <button class="save-settings">Save Preferences</button>
+                </div>
+                
+                <div class="stats-history">
+                    <h3>Your Journey</h3>
+                    <div class="stat-row">
+                        <span>Total sessions:</span>
+                        <span id="totalSessions">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Completed exercises:</span>
+                        <span id="totalExercises">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Days active:</span>
+                        <span id="daysActive">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Crisis Modal -->
+    <div class="modal" id="crisisModal">
+        <div class="modal-content crisis-content">
+            <h2>You're Not Alone</h2>
+            <p class="crisis-message">If you're in crisis, immediate help is available:</p>
+            
+            <div class="resource-list">
+                <div class="resource">
+                    <strong>988 Suicide & Crisis Lifeline</strong>
+                    <p>Call or text <span class="highlight">988</span> (US)</p>
+                </div>
+                <div class="resource">
+                    <strong>Crisis Text Line</strong>
+                    <p>Text <span class="highlight">HOME</span> to <span class="highlight">741741</span></p>
+                </div>
+                <div class="resource">
+                    <strong>Emergency Services</strong>
+                    <p>Call <span class="highlight">911</span> if in immediate danger</p>
+                </div>
+            </div>
+            
+            <button class="close-crisis">I Understand</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
